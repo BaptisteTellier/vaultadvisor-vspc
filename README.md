@@ -4,6 +4,10 @@ A plugin for **Veeam Service Provider Console (VSPC) 9.4** that finds the tenant
 
 > This is a community project, not a Veeam product. Veeam does not support it. Try it in a lab first.
 
+![Dashboard](docs/images/dashboard.png)
+
+*All screenshots show sample data, with invented tenants and prices.*
+
 ## Pages
 
 | Page | What it does |
@@ -14,6 +18,32 @@ A plugin for **Veeam Service Provider Console (VSPC) 9.4** that finds the tenant
 | **Vaults** | How full each storage vault is, how it grows, and when its quota is reached. |
 | **Simulator** | The size and the price of a copy over 12 to 60 months, and a PDF proposal for the tenant, in English or French. |
 | **Settings** | Your cost and sale price, the default retention, the schedule and the alarms. |
+
+## Screenshots
+
+**Opportunities**: the tenants with machines to copy, and where you stand with each.
+
+![Opportunities](docs/images/opportunities.png)
+
+**A tenant**: its machines, with the last full and the daily increment that the estimate starts from.
+
+![The machines of a tenant](docs/images/opportunity.png)
+
+**Simulator**: the size, the revenue and the margin over the years.
+
+![Simulator](docs/images/simulator.png)
+
+**The proposal**: a PDF for the tenant, with your sale price and without your cost.
+
+<img src="docs/images/proposal.png" alt="A proposal" width="520">
+
+**Vaults**: how full they are, and when the quota is reached.
+
+![Vaults](docs/images/vaults.png)
+
+**Settings**: your prices, the default retention and the alarms.
+
+![Settings](docs/images/settings.png)
 
 ## How it works
 
