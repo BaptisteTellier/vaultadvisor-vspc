@@ -80,13 +80,13 @@ export const OpportunitiesPage: React.FC = () => {
     const money = (cents: number, row: Row) => (row.monthlyPrice > 0 ? moneyText(cents, row.currency) : '-');
     const columns: GridColumnProps<Row>[] = [
         { id: 'companyName', title: t($ => $.TENANT), cell: row => <LinkButton onClick={() => panelActions.activate(row)}>{tenantName(row.companyName, t($ => $.NO_COMPANY))}</LinkButton>, minWidth: 150 },
-        { id: 'stage', title: t($ => $.STAGE), cell: row => <StageCell stage={row.stage} />, width: 140, isSortable: false },
-        { id: 'uncovered', title: t($ => $.WITHOUT_COPY), cell: row => `${row.uncovered} / ${row.machines}`, width: 190, ...number },
+        { id: 'stage', title: t($ => $.STAGE), cell: row => <StageCell stage={row.stage} />, width: 130, isSortable: false },
+        { id: 'uncovered', title: t($ => $.WITHOUT_COPY), cell: row => `${row.uncovered} / ${row.machines}`, width: 130, ...number },
         { id: 'sourceBytes', title: t($ => $.SOURCE_DATA), cell: row => bytesText(row.sourceBytes), width: 135, isSortable: false, ...number },
-        { id: 'estimatedBytes', title: t($ => $.ESTIMATED_COPY), cell: row => bytesText(row.estimatedBytes), width: 170, ...number },
-        { id: 'measured', title: t($ => $.MEASURED), cell: row => `${row.measured} / ${row.uncovered}`, width: 120, isSortable: false, ...number },
-        { id: 'monthlyPrice', title: t($ => $.REVENUE_PER_MONTH), cell: row => money(row.monthlyPrice, row), width: 190, ...number },
-        { id: 'margin', title: t($ => $.MARGIN_PER_MONTH), cell: row => money(row.monthlyPrice - row.monthlyCost, row), width: 180, isSortable: false, ...number },
+        { id: 'estimatedBytes', title: t($ => $.ESTIMATED_COPY), cell: row => bytesText(row.estimatedBytes), width: 190, ...number },
+        { id: 'measured', title: t($ => $.MEASURED), cell: row => `${row.measured} / ${row.uncovered}`, width: 125, isSortable: false, ...number },
+        { id: 'monthlyPrice', title: t($ => $.REVENUE_PER_MONTH), cell: row => money(row.monthlyPrice, row), width: 175, ...number },
+        { id: 'margin', title: t($ => $.MARGIN_PER_MONTH), cell: row => money(row.monthlyPrice - row.monthlyCost, row), width: 170, isSortable: false, ...number },
         { id: 'note', title: t($ => $.NOTE), cell: row => row.note || '-', minWidth: 130, isSortable: false },
     ];
 

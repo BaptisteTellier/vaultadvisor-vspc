@@ -18,7 +18,7 @@ The plugin sends nothing outside VSPC.
 Download `BaptisteTellier.Plugin.VaultAdvisor.<version>.nupkg` from the [latest release](https://github.com/BaptisteTellier/vaultadvisor-vspc/releases/latest). Compare its checksum with the one GitHub shows for the file:
 
 ```powershell
-Get-FileHash .\BaptisteTellier.Plugin.VaultAdvisor.0.2.0.nupkg
+Get-FileHash .\BaptisteTellier.Plugin.VaultAdvisor.0.2.1.nupkg
 ```
 
 Every release is signed with the same certificate, `CN=Vault Advisor for VSPC, O=Baptiste Tellier`. Its SHA-256 fingerprint is:
@@ -30,7 +30,7 @@ FBF2DD5B4B31B8FB5B3C1D4C2FE813F0BCB83E5149C914F2D8F0C15AC8F00D5A
 To read the signer of a package, with the .NET SDK:
 
 ```powershell
-dotnet nuget verify --all .\BaptisteTellier.Plugin.VaultAdvisor.0.2.0.nupkg -v n
+dotnet nuget verify --all .\BaptisteTellier.Plugin.VaultAdvisor.0.2.1.nupkg -v n
 ```
 
 The first *SHA256 hash* must be that fingerprint. The error `NU3018` is expected: the certificate is self-signed.

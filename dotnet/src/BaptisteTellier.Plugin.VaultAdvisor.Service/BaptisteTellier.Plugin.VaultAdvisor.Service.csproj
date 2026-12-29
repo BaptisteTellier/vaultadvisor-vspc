@@ -30,7 +30,7 @@
 
     <!-- The plugin has its own version. It does not follow the version of VSPC. -->
     <PluginInheritsProductVersion>false</PluginInheritsProductVersion>
-    <PluginVersion>0.2.0</PluginVersion>
+    <PluginVersion>0.2.1</PluginVersion>
 
     <!-- The store is a plugin-local SQLite file, so no database is leased from VSPC. -->
     <PluginUseDb>false</PluginUseDb>

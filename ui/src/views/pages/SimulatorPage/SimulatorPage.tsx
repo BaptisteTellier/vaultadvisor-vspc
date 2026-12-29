@@ -220,11 +220,11 @@ export const SimulatorPage: React.FC = () => {
                             align={STACK_ALIGN.fill}
                         >
                             <TextWrap>{t($ => $.ESTIMATE_OF, { count: result.machines, size: bytesText(result.sourceBytes) })}</TextWrap>
-                            <TextWrap>{t($ => $.MEASURED_OF, { measured: result.measured, count: result.machines })}</TextWrap>
+                            <TextWrap>{result.measured === result.machines ? t($ => $.MEASURED_ALL) : result.measured === 0 ? t($ => $.MEASURED_NONE) : t($ => $.MEASURED_OF, { measured: result.measured, count: result.machines })}</TextWrap>
                             <DataTable
                                 label={t($ => $.FIRST_MONTH)}
                                 columns={[t($ => $.FULL_BACKUP), t($ => $.DAILY_POINTS), t($ => $.LONGER_POINTS), t($ => $.IMMUTABILITY_OVERHEAD)].map(title => ({ title, numeric: false }))}
-                                rows={[[result.parts.full, result.parts.daily, result.parts.longer, result.parts.immutability].map(bytesText)]}
+                                rows={[[result.parts.full, result.parts.daily, result.parts.longer, result.parts.immutability].map(bytes => (bytes > 0 ? bytesText(bytes) : '-'))]}
                             />
                             {!result.pricesSet && (
                                 <NoteBarSh status={NOTEBAR_STATUS.info}>
