@@ -1,0 +1,1 @@
+export { VaultsPage } from './VaultsPage';

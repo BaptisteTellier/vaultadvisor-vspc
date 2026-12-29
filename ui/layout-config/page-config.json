@@ -1,0 +1,17 @@
+{
+    "version": "9.4.0.0",
+    "title": "Vault Advisor",
+    "internals": [
+        {
+            "roles": ["PortalAdministrator"],
+            "location": {
+                "pathFromRoot": ["plugins"],
+                "pagePath": "pluginVaultAdvisor"
+            },
+            "innerRouting": true,
+            "groupId": "Catalog",
+            "groupTitle": "PLUGIN_LIBRARY",
+            "groupKey": "pluginVaultAdvisor"
+        }
+    ]
+}

@@ -1,0 +1,20 @@
+{
+    "version": "9.4.0.0",
+    "title": "Dashboard",
+    "internals": [
+        {
+            "roles": [
+                "PortalAdministrator"
+            ],
+            "location": {
+                "pathFromRoot": [
+                    "",
+                    "home"
+                ],
+                "pagePath": "vaultAdvisorDashboard"
+            },
+            "groupId": "VaultAdvisor",
+            "groupTitle": "Vault Advisor"
+        }
+    ]
+}

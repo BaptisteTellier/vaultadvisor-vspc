@@ -1,0 +1,52 @@
+# Build output, any language
+bin/
+obj/
+build/
+out/
+*.exe
+*.dll
+*.pdb
+*.obj
+*.log
+*.swp
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+.vite-temp/
+
+# Packages are built, never committed. Veeam's packages (redist/, npm_packages/) are never committed either: their
+# licence does not allow it.
+*.nupkg
+*.tgz
+
+# The .NET way: written next to the csproj by the first build and synced after that. Delete it after
+# you change a manifest property in the csproj, or the package keeps the old one.
+**/src/*/plugin.manifest.xml
+**/src/*/vspc-rest-spec/
+
+# Never commit signing material or certificates. Signing is a CI step with a secret-managed certificate.
+*.p12
+*.password
+*.pfx
+*.snk
+*.key
+*.cer
+*.crt
+*.pem
+
+# Editors, IDEs and OS
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.DotSettings
+*.ReSharper
+_ReSharper*
+.DS_Store
+Thumbs.db
+
+# Local tools
+.claude/

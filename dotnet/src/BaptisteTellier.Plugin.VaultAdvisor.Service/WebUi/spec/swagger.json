@@ -1,0 +1,1333 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "version": "1.0-rev0",
+    "title": "Vault Advisor plugin API 1.0",
+    "description": "The API that the pages of the plugin call, proxied by VSPC at /plugins/{pluginId}/."
+  },
+  "basePath": "/",
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/api/v1/overview": {
+      "get": {
+        "tags": [
+          "Overview"
+        ],
+        "operationId": "getOverview",
+        "summary": "The numbers of the dashboard.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Overview"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/overview/refresh": {
+      "post": {
+        "tags": [
+          "Overview"
+        ],
+        "operationId": "refreshData",
+        "summary": "Starts to read the data from VSPC and returns at once.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/OperationResult"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/opportunities/page": {
+      "post": {
+        "tags": [
+          "Opportunities"
+        ],
+        "operationId": "getOpportunities",
+        "summary": "One page of the tenants that have machines without a second copy.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/OpportunityPageRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/OpportunityPage"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/opportunities/deal": {
+      "put": {
+        "tags": [
+          "Opportunities"
+        ],
+        "operationId": "saveDeal",
+        "summary": "Saves where the provider stands with a tenant.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/DealUpdate"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/OperationResult"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tenants": {
+      "get": {
+        "tags": [
+          "Tenants"
+        ],
+        "operationId": "getTenants",
+        "summary": "Every tenant that has a machine with a backup.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/TenantList"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tenants/machines": {
+      "post": {
+        "tags": [
+          "Tenants"
+        ],
+        "operationId": "getMachines",
+        "summary": "One page of the machines of a tenant.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/MachinePageRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/MachinePage"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/vaults": {
+      "get": {
+        "tags": [
+          "Vaults"
+        ],
+        "operationId": "getVaults",
+        "summary": "The storage vaults and how they grow.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/StorageVaultList"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/vaults/history": {
+      "post": {
+        "tags": [
+          "Vaults"
+        ],
+        "operationId": "getVaultHistory",
+        "summary": "What a vault held on each day.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/VaultHistoryRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/VaultHistory"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/simulator/run": {
+      "post": {
+        "tags": [
+          "Simulator"
+        ],
+        "operationId": "simulate",
+        "summary": "Estimates the size and the price of a copy over the months.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SimulationRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Simulation"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/simulator/proposal": {
+      "post": {
+        "tags": [
+          "Simulator"
+        ],
+        "operationId": "createProposal",
+        "summary": "The same estimate as a PDF file for the tenant, in Base64. It never holds the cost of the provider.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/ProposalRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/ExportFile"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/settings": {
+      "get": {
+        "tags": [
+          "Settings"
+        ],
+        "operationId": "getSettings",
+        "summary": "The settings of the plugin.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/PluginSettings"
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Settings"
+        ],
+        "operationId": "saveSettings",
+        "summary": "Saves the settings of the plugin.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/PluginSettings"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/PluginSettings"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/settings/menu": {
+      "get": {
+        "tags": [
+          "Settings"
+        ],
+        "operationId": "getPortalMenu",
+        "summary": "The pages with an entry in the Home menu of the portal.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/PortalMenu"
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Settings"
+        ],
+        "operationId": "savePortalMenu",
+        "summary": "Saves which pages have an entry in the Home menu of the portal.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/PortalMenu"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/PortalMenu"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/about": {
+      "get": {
+        "tags": [
+          "About"
+        ],
+        "operationId": "getAbout",
+        "summary": "The version of the plugin.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/PluginAbout"
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "PagingInfo": {
+      "type": "object",
+      "properties": {
+        "total": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "offset": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "limit": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "required": [
+        "total",
+        "offset",
+        "limit"
+      ]
+    },
+    "ExportFile": {
+      "type": "object",
+      "properties": {
+        "fileName": {
+          "type": "string"
+        },
+        "contentType": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "fileName",
+        "contentType",
+        "content"
+      ]
+    },
+    "OperationResult": {
+      "type": "object",
+      "properties": {
+        "succeeded": {
+          "type": "boolean"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "succeeded",
+        "message"
+      ]
+    },
+    "PluginAbout": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "version"
+      ]
+    },
+    "VaultEdition": {
+      "type": "string",
+      "enum": [
+        "Unknown",
+        "Foundation",
+        "Advanced",
+        "Archive"
+      ]
+    },
+    "DealStage": {
+      "type": "string",
+      "enum": [
+        "ToContact",
+        "Proposed",
+        "Won",
+        "Refused"
+      ]
+    },
+    "Coverage": {
+      "type": "string",
+      "enum": [
+        "Vault",
+        "BackupCopy",
+        "ScaleOut",
+        "None"
+      ]
+    },
+    "MachineKind": {
+      "type": "string",
+      "enum": [
+        "VirtualMachine",
+        "Computer"
+      ]
+    },
+    "ProposalLanguage": {
+      "type": "string",
+      "enum": [
+        "English",
+        "French"
+      ]
+    },
+    "CollectionState": {
+      "type": "object",
+      "properties": {
+        "running": {
+          "type": "boolean"
+        },
+        "error": {
+          "type": "string"
+        },
+        "vaultMessage": {
+          "type": "string"
+        },
+        "dataAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "vaultConnected": {
+          "type": "boolean"
+        },
+        "measureMessage": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "running",
+        "error",
+        "vaultMessage",
+        "measureMessage"
+      ]
+    },
+    "CoverageCount": {
+      "type": "object",
+      "properties": {
+        "coverage": {
+          "$ref": "#/definitions/Coverage"
+        },
+        "machines": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "required": [
+        "coverage",
+        "machines"
+      ]
+    },
+    "Overview": {
+      "type": "object",
+      "properties": {
+        "collection": {
+          "$ref": "#/definitions/CollectionState"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "pricesSet": {
+          "type": "boolean"
+        },
+        "tenants": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "tenantsUncovered": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "machines": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "machinesUncovered": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "coverage": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/CoverageCount"
+          }
+        },
+        "openTenants": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "openBytes": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "openMonthlyCost": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "openMonthlyPrice": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "wonTenants": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "vaults": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "vaultBytes": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "vaultMonthlyCost": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "vaultMonthlyPrice": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "vaultsAtRisk": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/StorageVault"
+          }
+        },
+        "top": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Opportunity"
+          }
+        }
+      },
+      "required": [
+        "collection",
+        "currency",
+        "pricesSet",
+        "tenants",
+        "tenantsUncovered",
+        "machines",
+        "machinesUncovered",
+        "coverage",
+        "openTenants",
+        "openBytes",
+        "openMonthlyCost",
+        "openMonthlyPrice",
+        "wonTenants",
+        "vaults",
+        "vaultBytes",
+        "vaultMonthlyCost",
+        "vaultMonthlyPrice",
+        "vaultsAtRisk",
+        "top"
+      ]
+    },
+    "Opportunity": {
+      "type": "object",
+      "properties": {
+        "companyUid": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "companyName": {
+          "type": "string"
+        },
+        "machines": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "uncovered": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "sourceBytes": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "backupBytes": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "estimatedBytes": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "monthlyCost": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "monthlyPrice": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "stage": {
+          "$ref": "#/definitions/DealStage"
+        },
+        "note": {
+          "type": "string"
+        },
+        "updatedBy": {
+          "type": "string"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "measured": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "required": [
+        "companyUid",
+        "companyName",
+        "machines",
+        "uncovered",
+        "sourceBytes",
+        "backupBytes",
+        "estimatedBytes",
+        "monthlyCost",
+        "monthlyPrice",
+        "stage",
+        "note",
+        "updatedBy",
+        "measured"
+      ]
+    },
+    "OpportunitySort": {
+      "type": "string",
+      "enum": [
+        "MonthlyPrice",
+        "CompanyName",
+        "Uncovered",
+        "EstimatedBytes"
+      ]
+    },
+    "OpportunityPageRequest": {
+      "type": "object",
+      "properties": {
+        "search": {
+          "type": "string"
+        },
+        "stages": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/DealStage"
+          }
+        },
+        "sortBy": {
+          "$ref": "#/definitions/OpportunitySort"
+        },
+        "sortDescending": {
+          "type": "boolean"
+        },
+        "offset": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "limit": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
+    "OpportunityPage": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Opportunity"
+          }
+        },
+        "paging": {
+          "$ref": "#/definitions/PagingInfo"
+        },
+        "currency": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "items",
+        "paging",
+        "currency"
+      ]
+    },
+    "DealUpdate": {
+      "type": "object",
+      "properties": {
+        "companyUid": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "stage": {
+          "$ref": "#/definitions/DealStage"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "companyUid",
+        "stage",
+        "note"
+      ]
+    },
+    "MachinePageRequest": {
+      "type": "object",
+      "properties": {
+        "companyUid": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "onlyUncovered": {
+          "type": "boolean"
+        },
+        "offset": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "limit": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "required": [
+        "companyUid"
+      ]
+    },
+    "Machine": {
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "kind": {
+          "$ref": "#/definitions/MachineKind"
+        },
+        "name": {
+          "type": "string"
+        },
+        "serverName": {
+          "type": "string"
+        },
+        "sourceBytes": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "backupBytes": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "coverage": {
+          "$ref": "#/definitions/Coverage"
+        },
+        "lastBackupAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "fullBytes": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "dailyBytes": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "required": [
+        "uid",
+        "kind",
+        "name",
+        "serverName",
+        "sourceBytes",
+        "backupBytes",
+        "coverage"
+      ]
+    },
+    "MachinePage": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Machine"
+          }
+        },
+        "paging": {
+          "$ref": "#/definitions/PagingInfo"
+        }
+      },
+      "required": [
+        "items",
+        "paging"
+      ]
+    },
+    "Tenant": {
+      "type": "object",
+      "properties": {
+        "companyUid": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "companyName": {
+          "type": "string"
+        },
+        "machines": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "uncovered": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "required": [
+        "companyUid",
+        "companyName",
+        "machines",
+        "uncovered"
+      ]
+    },
+    "TenantList": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Tenant"
+          }
+        }
+      },
+      "required": [
+        "items"
+      ]
+    },
+    "StorageVault": {
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "name": {
+          "type": "string"
+        },
+        "tenantName": {
+          "type": "string"
+        },
+        "companyName": {
+          "type": "string"
+        },
+        "edition": {
+          "$ref": "#/definitions/VaultEdition"
+        },
+        "platform": {
+          "type": "string"
+        },
+        "location": {
+          "type": "string"
+        },
+        "quotaEnforced": {
+          "type": "boolean"
+        },
+        "consumedBytes": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "subscriptionStatus": {
+          "type": "string"
+        },
+        "monthlyCost": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "monthlyPrice": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "atRisk": {
+          "type": "boolean"
+        },
+        "quotaBytes": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "usedPercent": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "bytesPerDay": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "fullOn": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "uid",
+        "name",
+        "tenantName",
+        "companyName",
+        "edition",
+        "platform",
+        "location",
+        "quotaEnforced",
+        "consumedBytes",
+        "subscriptionStatus",
+        "monthlyCost",
+        "monthlyPrice",
+        "atRisk"
+      ]
+    },
+    "StorageVaultList": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/StorageVault"
+          }
+        },
+        "currency": {
+          "type": "string"
+        },
+        "collection": {
+          "$ref": "#/definitions/CollectionState"
+        }
+      },
+      "required": [
+        "items",
+        "currency",
+        "collection"
+      ]
+    },
+    "VaultHistoryRequest": {
+      "type": "object",
+      "properties": {
+        "vaultUid": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "days": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "required": [
+        "vaultUid",
+        "days"
+      ]
+    },
+    "VaultHistory": {
+      "type": "object",
+      "properties": {
+        "points": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/VaultPoint"
+          }
+        }
+      },
+      "required": [
+        "points"
+      ]
+    },
+    "VaultPoint": {
+      "type": "object",
+      "properties": {
+        "day": {
+          "type": "string"
+        },
+        "consumedBytes": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "required": [
+        "day",
+        "consumedBytes"
+      ]
+    },
+    "SizingProfile": {
+      "type": "object",
+      "properties": {
+        "retentionDays": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "weekly": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "monthly": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "yearly": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "changePercent": {
+          "type": "number",
+          "format": "double"
+        },
+        "reductionPercent": {
+          "type": "number",
+          "format": "double"
+        },
+        "growthPercent": {
+          "type": "number",
+          "format": "double"
+        },
+        "blockGenerationDays": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "required": [
+        "retentionDays",
+        "weekly",
+        "monthly",
+        "yearly",
+        "changePercent",
+        "reductionPercent",
+        "growthPercent",
+        "blockGenerationDays"
+      ]
+    },
+    "SimulationRequest": {
+      "type": "object",
+      "properties": {
+        "companyUid": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "edition": {
+          "$ref": "#/definitions/VaultEdition"
+        },
+        "months": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "profile": {
+          "$ref": "#/definitions/SizingProfile"
+        },
+        "machineUids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "required": [
+        "companyUid",
+        "edition",
+        "months",
+        "profile"
+      ]
+    },
+    "SimulationMonth": {
+      "type": "object",
+      "properties": {
+        "month": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "bytes": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "cost": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "price": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "required": [
+        "month",
+        "bytes",
+        "cost",
+        "price"
+      ]
+    },
+    "Simulation": {
+      "type": "object",
+      "properties": {
+        "machines": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "sourceBytes": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "months": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/SimulationMonth"
+          }
+        },
+        "totalCost": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "totalPrice": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "pricesSet": {
+          "type": "boolean"
+        },
+        "measured": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "parts": {
+          "$ref": "#/definitions/CopyParts"
+        }
+      },
+      "required": [
+        "machines",
+        "sourceBytes",
+        "months",
+        "totalCost",
+        "totalPrice",
+        "currency",
+        "pricesSet",
+        "measured",
+        "parts"
+      ]
+    },
+    "ProposalRequest": {
+      "type": "object",
+      "properties": {
+        "simulation": {
+          "$ref": "#/definitions/SimulationRequest"
+        },
+        "language": {
+          "$ref": "#/definitions/ProposalLanguage"
+        }
+      },
+      "required": [
+        "simulation",
+        "language"
+      ]
+    },
+    "EditionPrice": {
+      "type": "object",
+      "properties": {
+        "edition": {
+          "$ref": "#/definitions/VaultEdition"
+        },
+        "cost": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "price": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "required": [
+        "edition",
+        "cost",
+        "price"
+      ]
+    },
+    "PluginSettings": {
+      "type": "object",
+      "properties": {
+        "scheduleEnabled": {
+          "type": "boolean"
+        },
+        "intervalHours": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "raiseAlarms": {
+          "type": "boolean"
+        },
+        "quotaWarnPercent": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "prices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/EditionPrice"
+          }
+        },
+        "offerEdition": {
+          "$ref": "#/definitions/VaultEdition"
+        },
+        "sizing": {
+          "$ref": "#/definitions/SizingProfile"
+        },
+        "providerName": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "scheduleEnabled",
+        "intervalHours",
+        "raiseAlarms",
+        "quotaWarnPercent",
+        "currency",
+        "prices",
+        "offerEdition",
+        "sizing",
+        "providerName"
+      ]
+    },
+    "PortalMenu": {
+      "type": "object",
+      "properties": {
+        "dashboard": {
+          "type": "boolean"
+        },
+        "opportunities": {
+          "type": "boolean"
+        },
+        "vaults": {
+          "type": "boolean"
+        },
+        "simulator": {
+          "type": "boolean"
+        },
+        "settings": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "dashboard",
+        "opportunities",
+        "vaults",
+        "simulator",
+        "settings"
+      ]
+    },
+    "CopyParts": {
+      "type": "object",
+      "properties": {
+        "full": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "daily": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "longer": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "immutability": {
+          "type": "integer",
+          "format": "int64"
+        }
+      },
+      "required": [
+        "full",
+        "daily",
+        "longer",
+        "immutability"
+      ]
+    }
+  }
+}
